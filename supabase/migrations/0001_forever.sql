@@ -575,3 +575,22 @@ where not exists (
 -- No seed rows for rsvp_responses, registry_links or guest_uploads:
 -- RSVPs arrive from guests; the registry is empty until the couple adds
 -- links; uploads arrive from guests after launch.
+
+-- ===========================================================================
+-- Table privileges (added 2026-11-28 — the original migration created the
+-- tables and RLS policies but never granted table privileges, so even the
+-- service_role got Postgres 42501 "permission denied for table
+-- rsvp_responses" on the first live RSVP write. RLS policies only filter
+-- access for roles that already hold the underlying GRANT.)
+--   * service_role: full access on all tables (API routes + admin dashboard).
+--   * anon / authenticated: exactly what the RLS policies above assume —
+--     SELECT on the public-read tables, INSERT + UPDATE on rsvp_responses,
+--     INSERT on guest_uploads. No anon SELECT on rsvp_responses (admin only).
+-- ===========================================================================
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant select on public.weddings, public.wedding_themes, public.venues, public.events, public.meal_options, public.dietary_requirements, public.accommodation_recommendations, public.registry_links, public.gallery_images, public.faqs, public.guest_uploads to anon, authenticated;
+grant insert, update on public.rsvp_responses to anon, authenticated;
+grant insert on public.guest_uploads to anon, authenticated;
+alter default privileges in schema public grant all on tables to service_role;
+alter default privileges in schema public grant all on sequences to service_role;
