@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-champagne: var(--champagne);
+  --color-sage: var(--sage);
+  --color-dark: var(--dark);
+  --color-line: var(--line);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+/* Default theme: European Editorial (Theme 01). The active theme overrides
+   these variables inline from src/config/themes.ts — components must use
+   var(--paper) / var(--ink) / var(--champagne) etc., never hard-coded hex. */
+:root {
+  --paper: #f8f6f1;
+  --paper-deep: #eeeae2;
+  --ink: #242320;
+  --muted: #77736d;
+  --champagne: #b59a75;
+  --sage: #a3a894;
+  --dark: #20211f;
+  --white: #ffffff;
+  --line: #dcd6cb;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-manrope), system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--champagne);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
